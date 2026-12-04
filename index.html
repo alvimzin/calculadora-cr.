@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2118c9">
+<title>IBMEC • Calculadora de CR</title>
+<style>
+:root{--blue:#2118c9;--blue2:#342be0;--ink:#171827;--muted:#777b8b;--line:#e7e8ef;--bg:#f5f6fb;--green:#287a45}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);min-height:100vh}
+header{background:var(--blue);color:white;padding:25px 22px 58px}
+.top{max-width:760px;margin:auto;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:22px;font-weight:800;letter-spacing:.5px}.tag{font-size:12px;color:#d9d7ff;border:1px solid #625ce0;border-radius:99px;padding:7px 11px}
+main{max-width:760px;margin:-34px auto 50px;padding:0 16px}
+.panel{background:white;border:1px solid var(--line);border-radius:22px;box-shadow:0 12px 35px #1b1b4410;overflow:hidden}
+.intro{padding:25px 25px 18px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:1.4px;color:var(--blue);text-transform:uppercase}
+h1{font-size:27px;margin:8px 0 7px;letter-spacing:-.7px}.sub{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
+.rows{padding:4px 25px 22px}.course{display:grid;grid-template-columns:1fr 132px;gap:14px;align-items:center;padding:15px 0;border-bottom:1px solid var(--line)}.course:last-child{border:0}
+label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}.course-name{width:100%;border:0;background:transparent;font:600 15px inherit;color:var(--ink);outline:none;padding:7px 0;border-bottom:1px solid transparent}.course-name:focus{border-color:var(--blue)}
+.grade-wrap{position:relative}.grade{width:100%;height:48px;border:1.5px solid #d9dbe5;border-radius:11px;padding:0 13px;font-size:19px;font-weight:750;color:var(--ink);outline:none;background:#fbfbfd}.grade:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2118c918}.grade::placeholder{color:#b8bac5}
+.result{margin:0 25px 25px;background:#f2f2ff;border:1px solid #e2e0ff;border-radius:17px;padding:21px}.result-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.result-label{font-size:11px;font-weight:800;letter-spacing:1.2px;color:#6560a9}.status{font-size:11px;font-weight:700;color:var(--green);background:#e4f4e9;padding:6px 9px;border-radius:99px}
+.score{font-size:54px;line-height:1.1;font-weight:850;letter-spacing:-2px;color:var(--blue);margin:12px 0 5px;font-variant-numeric:tabular-nums}.score.empty{color:#a7a8b7}.equation{font-size:13px;color:#6e7083}.details{display:flex;gap:25px;margin-top:19px;padding-top:15px;border-top:1px solid #deddf8}.detail small{display:block;color:#77798d;font-size:11px;margin-bottom:4px}.detail strong{font-size:15px}
+.actions{display:flex;gap:10px;padding:0 25px 24px}.btn{border:0;border-radius:11px;padding:12px 16px;font-weight:750;font-size:13px;cursor:pointer}.btn-primary{background:var(--blue);color:white;flex:1}.btn-primary:hover{background:var(--blue2)}.btn-ghost{background:#f0f1f6;color:#55596b}
+.note{padding:0 25px 24px;color:var(--muted);font-size:11px;line-height:1.5}
+footer{text-align:center;color:#9698a7;font-size:11px;padding:0 20px 30px}
+@media(max-width:520px){header{padding:22px 18px 54px}.intro{padding:22px 19px 15px}h1{font-size:24px}.rows{padding:4px 19px 18px}.course{grid-template-columns:1fr 108px;gap:10px}.result{margin:0 19px 20px;padding:18px}.score{font-size:48px}.actions{padding:0 19px 20px}.note{padding:0 19px 20px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand">IBMEC</div><div class="tag">ÁREA DO ALUNO • CR</div></div></header>
+<main>
+<section class="panel">
+  <div class="intro"><div class="eyebrow">Calculadora acadêmica</div><h1>Seu Coeficiente de Rendimento</h1><p class="sub">Insira a média final das suas cinco matérias e acompanhe seu CR em tempo real.</p></div>
+  <div class="rows" id="courses">
+    <div class="course"><div><label for="name0">Matéria 01</label><input class="course-name" id="name0" value="Microeconomia" aria-label="Nome da matéria 1"></div><div class="grade-wrap"><label for="grade0">Média final</label><input class="grade" id="grade0" inputmode="decimal" placeholder="0,00" autocomplete="off"></div></div>
+    <div class="course"><div><label for="name1">Matéria 02</label><input class="course-name" id="name1" value="Cálculo II" aria-label="Nome da matéria 2"></div><div class="grade-wrap"><label for="grade1">Média final</label><input class="grade" id="grade1" inputmode="decimal" placeholder="0,00" autocomplete="off"></div></div>
+    <div class="course"><div><label for="name2">Matéria 03</label><input class="course-name" id="name2" value="Estatística" aria-label="Nome da matéria 3"></div><div class="grade-wrap"><label for="grade2">Média final</label><input class="grade" id="grade2" inputmode="decimal" placeholder="0,00" autocomplete="off"></div></div>
+    <div class="course"><div><label for="name3">Matéria 04</label><input class="course-name" id="name3" value="Macroeconomia" aria-label="Nome da matéria 4"></div><div class="grade-wrap"><label for="grade3">Média final</label><input class="grade" id="grade3" inputmode="decimal" placeholder="0,00" autocomplete="off"></div></div>
+    <div class="course"><div><label for="name4">Matéria 05</label><input class="course-name" id="name4" value="Programação" aria-label="Nome da matéria 5"></div><div class="grade-wrap"><label for="grade4">Média final</label><input class="grade" id="grade4" inputmode="decimal" placeholder="0,00" autocomplete="off"></div></div>
+  </div>
+  <div class="result">
+    <div class="result-top"><div class="result-label">SEU CR ATUAL</div><div class="status" id="status">Aguardando notas</div></div>
+    <div class="score empty" id="score">—</div>
+    <div class="equation" id="equation">Preencha as cinco médias para calcular.</div>
+    <div class="details"><div class="detail"><small>Soma das médias</small><strong id="sum">—</strong></div><div class="detail"><small>Matérias preenchidas</small><strong id="count">0 de 5</strong></div><div class="detail"><small>Divisor</small><strong>5</strong></div></div>
+  </div>
+  <div class="actions"><button class="btn btn-primary" id="save">Salvar neste dispositivo</button><button class="btn btn-ghost" id="clear">Limpar</button></div>
+  <div class="note">Fórmula utilizada: soma das cinco médias finais ÷ 5. As notas devem estar entre 0 e 10. Os dados ficam salvos apenas neste dispositivo quando você selecionar “Salvar”.</div>
+</section>
+</main>
+<footer>Calculadora independente • IBMEC</footer>
+<script>
+const grades=[...document.querySelectorAll('.grade')], names=[...document.querySelectorAll('.course-name')];
+const parse=v=>{if(!v.trim())return null;const n=Number(v.trim().replace(',','.'));return Number.isFinite(n)&&n>=0&&n<=10?n:NaN};
+function calc(){
+ const vals=grades.map(x=>parse(x.value)), filled=vals.filter(x=>x!==null);
+ document.getElementById('count').textContent=filled.length+' de 5';
+ const invalid=vals.some(x=>Number.isNaN(x));
+ if(invalid){document.getElementById('score').textContent='—';document.getElementById('score').classList.add('empty');document.getElementById('equation').textContent='Confira as notas: use valores entre 0 e 10.';document.getElementById('sum').textContent='—';document.getElementById('status').textContent='Nota inválida';return}
+ const sum=filled.reduce((a,b)=>a+b,0);document.getElementById('sum').textContent=filled.length?sum.toFixed(2).replace('.',','):'—';
+ if(filled.length<5){document.getElementById('score').textContent='—';document.getElementById('score').classList.add('empty');document.getElementById('equation').textContent='Faltam '+(5-filled.length)+' média(s) para calcular o CR.';document.getElementById('status').textContent='Aguardando notas';return}
+ const cr=sum/5, score=document.getElementById('score');score.textContent=cr.toFixed(2).replace('.',',');score.classList.remove('empty');document.getElementById('equation').textContent=vals.map(v=>v.toFixed(2).replace('.',',')).join(' + ')+' ÷ 5';document.getElementById('status').textContent=cr>=7?'CR acima de 7,00':'CR abaixo de 7,00';
+}
+grades.forEach(x=>x.addEventListener('input',calc));
+document.getElementById('clear').addEventListener('click',()=>{grades.forEach(x=>x.value='');calc();});
+document.getElementById('save').addEventListener('click',()=>{const data={grades:grades.map(x=>x.value),names:names.map(x=>x.value)};localStorage.setItem('ibmec-cr-data',JSON.stringify(data));const b=document.getElementById('save');b.textContent='Salvo!';setTimeout(()=>b.textContent='Salvar neste dispositivo',1600)});
+try{const d=JSON.parse(localStorage.getItem('ibmec-cr-data'));if(d){grades.forEach((x,i)=>x.value=d.grades?.[i]||'');names.forEach((x,i)=>x.value=d.names?.[i]||x.value)}}catch(e){}
+calc();
+</script>
+</body>
+</html>
